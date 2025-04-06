@@ -60,7 +60,23 @@ cmake-package-check Eigen3 --targets Eigen3::Eigen
 ### Use to test in conda recipes if a CMake package is installed
 
 `cmake-package-check` can be used to quickly check in the test section of a conda recipe if a given CMake package is installed.
-For example, if you have a package that installs a CMake package called `CMakePackage`, you can check if the CMake package can be correctly found by adding to your recipe:
+For example, if you have a package that installs a CMake package called `CMakePackage`, you can check if the CMake package can be correctly found.
+
+#### v1 conda recipe format (rattler-buld format)
+
+~~~yaml
+tests:
+  - requirements:
+      run:
+        - cmake-package-check
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+    script:
+      - cmake-package-check CMakePackage
+~~~
+
+#### v0 conda recipe format (conda-build format)
+
 ~~~yaml
 test:
   commands:
